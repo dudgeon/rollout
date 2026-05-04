@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rollout — design canvas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { margin: 0; }
+    .ab-wrap { width: 100%; height: 100%; overflow: hidden; }
+    .ab-wrap .app { min-height: 100%; }
+
+    /* View frame artboard */
+    .view-artboard {
+      width: 100%; height: 100%;
+      background: #0d0d0e;
+      display: grid; place-items: center;
+      position: relative;
+    }
+    .view-artboard iframe {
+      width: 100%; height: 100%;
+      border: 0; background: #fff;
+    }
+
+    /* Spec note for design tokens */
+    .spec {
+      width: 100%; height: 100%;
+      padding: 24px;
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 4px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      font-family: 'IBM Plex Sans', sans-serif;
+      overflow-y: auto;
+    }
+    .spec h3 {
+      font-weight: 600;
+      font-size: 14px;
+      margin: 0 0 4px;
+      color: #18181B;
+    }
+    .spec h3 .sub {
+      display: block;
+      font-weight: 400;
+      font-size: 11px;
+      color: #71717A;
+      margin-top: 2px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .spec .label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      color: #71717A;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .spec .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .spec .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+    .spec .sw {
+      height: 36px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.05);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 4px 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      color: rgba(0,0,0,0.55);
+    }
+    .spec .sw.dark { color: rgba(255,255,255,0.75); }
+    .spec p, .spec li {
+      font-size: 12px;
+      color: #3F3F46;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .spec ul { padding-left: 16px; margin: 0; display: grid; gap: 4px; }
+    .spec .type-row {
+      display: flex; align-items: baseline; gap: 10px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #E4E4E7;
+    }
+    .spec .type-row:last-child { border-bottom: none; }
+    .spec .type-row .meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: #71717A;
+      width: 80px;
+      flex-shrink: 0;
+    }
+    .spec .type-row .sample { color: #18181B; }
+    .spec .type-row .sample.mono { font-family: 'IBM Plex Mono', monospace; }
+    .spec .kvs {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 4px 12px;
+      font-size: 11px;
+    }
+    .spec .kvs dt {
+      font-family: 'IBM Plex Mono', monospace;
+      color: #71717A;
+    }
+    .spec .kvs dd {
+      margin: 0;
+      color: #18181B;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="dashboard.jsx"></script>
+  <script type="text/babel" src="frozen.jsx"></script>
+
+  <script type="text/babel">
+    const user = window.CURRENT_USER;
+    const items = window.MOCK_PRESENTATIONS;
+    const empty = [];
+
+    const ABw = 1100;
+    const ABh = 820;
+
+    function App() {
+      return (
+        <DesignCanvas>
+          <DCSection
+            id="system"
+            title="rollout"
+            subtitle="Internal HTML-presentation sharing tool · utilitarian · single screen, two modalities"
+          >
+            <DCArtboard id="tokens" label="design tokens" width={420} height={ABh}>
+              <div className="spec">
+                <div>
+                  <h3>tokens<span className="sub">rollout/design-system</span></h3>
+                </div>
+
+                <div>
+                  <div className="label">surface</div>
+                  <div className="grid3">
+                    <div className="sw" style={{ background: '#FAFAFA' }}>--bg</div>
+                    <div className="sw" style={{ background: '#F4F4F5' }}>--bg-2</div>
+                    <div className="sw" style={{ background: '#FFFFFF' }}>--surface</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="label">ink</div>
+                  <div className="grid3">
+                    <div className="sw dark" style={{ background: '#18181B' }}>--ink</div>
+                    <div className="sw dark" style={{ background: '#3F3F46' }}>--ink-2</div>
+                    <div className="sw" style={{ background: '#71717A', color: 'rgba(255,255,255,0.85)' }}>--muted</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="label">accent · status</div>
+                  <div className="grid3">
+                    <div className="sw dark" style={{ background: '#2563EB' }}>--accent</div>
+                    <div className="sw dark" style={{ background: '#16A34A' }}>--success</div>
+                    <div className="sw dark" style={{ background: '#DC2626' }}>--danger</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="label">type</div>
+                  <div className="type-row">
+                    <span className="meta">heading/600</span>
+                    <span className="sample" style={{ fontWeight: 600, fontSize: 18 }}>Presentations</span>
+                  </div>
+                  <div className="type-row">
+                    <span className="meta">body/400</span>
+                    <span className="sample" style={{ fontSize: 13 }}>Drop .html file or click to browse</span>
+                  </div>
+                  <div className="type-row">
+                    <span className="meta">mono/400</span>
+                    <span className="sample mono" style={{ fontSize: 12 }}>/jdoe/q3-platform-review</span>
+                  </div>
+                  <div className="type-row">
+                    <span className="meta">label/500</span>
+                    <span className="sample" style={{ fontSize: 11, color: '#71717A' }}>shared · views · last viewed</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="label">geometry</div>
+                  <dl className="kvs">
+                    <dt>radius</dt><dd>3px / 4px</dd>
+                    <dt>row-height</dt><dd>36px</dd>
+                    <dt>btn-height</dt><dd>28px</dd>
+                    <dt>shell-pad</dt><dd>24px / 32px</dd>
+                    <dt>max-width</dt><dd>960px</dd>
+                  </dl>
+                </div>
+
+                <div>
+                  <div className="label">principles</div>
+                  <ul>
+                    <li>SSO assumed · no auth UI</li>
+                    <li>One screen, two states</li>
+                    <li>Slug auto-derives from filename</li>
+                    <li>URL auto-copies on share</li>
+                    <li>Viewer is full-bleed, no chrome</li>
+                  </ul>
+                </div>
+              </div>
+            </DCArtboard>
+
+            <DCArtboard id="dash-default" label="01 · dashboard (default)" width={ABw} height={ABh}>
+              <div className="ab-wrap">
+                <FrozenDashboard user={user} items={items} sharePanelState={null} />
+              </div>
+            </DCArtboard>
+
+            <DCArtboard id="dash-share-empty" label="02 · share panel open (empty)" width={ABw} height={ABh}>
+              <div className="ab-wrap">
+                <FrozenDashboard user={user} items={items} sharePanelState="empty" hideShareCta />
+              </div>
+            </DCArtboard>
+
+            <DCArtboard id="dash-share-filled" label="03 · share panel (filled, slug live)" width={ABw} height={ABh}>
+              <div className="ab-wrap">
+                <FrozenDashboard user={user} items={items} sharePanelState="filled" hideShareCta />
+              </div>
+            </DCArtboard>
+
+            <DCArtboard id="dash-success" label="04 · success (url copied)" width={ABw} height={ABh}>
+              <div className="ab-wrap">
+                <FrozenDashboard
+                  user={user}
+                  items={[{ id: 'new', title: 'design review', slug: 'design-review-may-04', uploaded: 'just now', lastViewed: '—', views: 0 }, ...items]}
+                  sharePanelState="success"
+                  hideShareCta
+                />
+              </div>
+            </DCArtboard>
+
+            <DCArtboard id="empty" label="05 · empty (first-time user)" width={ABw} height={ABh}>
+              <div className="ab-wrap">
+                <FrozenDashboard user={user} items={empty} sharePanelState={null} />
+              </div>
+            </DCArtboard>
+
+            <DCArtboard id="view" label="06 · view page (full-bleed, no chrome)" width={ABw} height={ABh}>
+              <div className="view-artboard">
+                <iframe src="sample-deck.html" title="shared deck"></iframe>
+              </div>
+            </DCArtboard>
+
+            <DCArtboard id="prototype-link" label="live prototype" width={420} height={ABh}>
+              <div className="spec" style={{ background: '#18181B', borderColor: '#18181B' }}>
+                <div>
+                  <h3 style={{ color: '#FAFAFA' }}>
+                    live prototype
+                    <span className="sub" style={{ color: '#71717A' }}>Dashboard.html</span>
+                  </h3>
+                </div>
+                <p style={{ color: '#A1A1AA' }}>
+                  Variations on this canvas are frozen renders. The clickable version with working drag-drop, slug derivation, copy-to-clipboard, search filter, rename, and delete is in <code style={{ fontFamily: 'IBM Plex Mono, monospace', color: '#60A5FA' }}>Dashboard.html</code>.
+                </p>
+                <div>
+                  <div className="label" style={{ color: '#71717A' }}>flow</div>
+                  <ul style={{ color: '#A1A1AA' }}>
+                    <li>Click "Share new" → panel expands</li>
+                    <li>Drop file → name + slug auto-fill</li>
+                    <li>Click Share → URL copied automatically</li>
+                    <li>Hover row → copy / open / more</li>
+                    <li>Filter via toolbar search</li>
+                  </ul>
+                </div>
+                <a href="Dashboard.html" target="_blank"
+                   style={{
+                     display: 'inline-flex', alignItems: 'center', gap: 6,
+                     padding: '8px 14px', borderRadius: 3,
+                     background: '#2563EB', color: '#fff',
+                     fontFamily: 'IBM Plex Sans', fontSize: 12, fontWeight: 500,
+                     textDecoration: 'none', justifySelf: 'start',
+                   }}>
+                  Open Dashboard.html →
+                </a>
+              </div>
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
